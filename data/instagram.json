@@ -4,82 +4,106 @@
     "type": "reel",
     "date": "2026-06-04",
     "playable": true,
-    "audio": "original audio"
+    "audio": "original audio",
+    "caption": "papi kondalu, godavari",
+    "thumb": "art/reels/DZKkG98xxOs.jpg"
   },
   {
     "code": "DXcGf8wkZcX",
     "type": "reel",
     "date": "2026-04-22",
     "playable": true,
-    "audio": "G.V. Prakash Kumar, Anantha Sriram · Neeve"
+    "audio": "G.V. Prakash Kumar, Anantha Sriram · Neeve",
+    "caption": "darling fan art",
+    "thumb": "art/reels/DXcGf8wkZcX.jpg"
   },
   {
     "code": "DXCW4DiERu3",
     "type": "reel",
     "date": "2026-04-12",
-    "playable": false
+    "playable": false,
+    "caption": "new sketchbook, new stories",
+    "thumb": "art/reels/DXCW4DiERu3.jpg"
   },
   {
     "code": "DW1byOHkam4",
     "type": "reel",
     "date": "2026-04-07",
     "playable": false,
-    "audio": "Karthick Iyer · Ennavale"
+    "audio": "Karthick Iyer · Ennavale",
+    "caption": "rama pattabhishekam, slowly coming to life",
+    "thumb": "art/reels/DW1byOHkam4.jpg"
   },
   {
     "code": "DWrLJrNkgCr",
     "type": "reel",
     "date": "2026-04-03",
     "playable": false,
-    "audio": "M. S. Subbulakshmi · Madhurashtakam"
+    "audio": "M. S. Subbulakshmi · Madhurashtakam",
+    "caption": "painting with m.s. subbulakshmi on loop",
+    "thumb": "art/reels/DWrLJrNkgCr.jpg"
   },
   {
     "code": "DWg3JHsEVi6",
     "type": "reel",
     "date": "2026-03-30",
     "playable": false,
-    "audio": "M. S. Subbulakshmi · Bhaja Govindam"
+    "audio": "M. S. Subbulakshmi · Bhaja Govindam",
+    "caption": "divine union, srinivasa kalyanam",
+    "thumb": "art/reels/DWg3JHsEVi6.jpg"
   },
   {
     "code": "DWZK4n8kZE3",
     "type": "reel",
     "date": "2026-03-27",
     "playable": false,
-    "audio": "Vivek Sagar · Neeli Meghamulalo"
+    "audio": "Vivek Sagar · Neeli Meghamulalo",
+    "caption": "prepping the canvas for rama pattabhishekam",
+    "thumb": "art/reels/DWZK4n8kZE3.jpg"
   },
   {
     "code": "DWOoDKpiGzn",
     "type": "reel",
     "date": "2026-03-23",
     "playable": false,
-    "audio": "Sai Abhyankkar · Singari"
+    "audio": "Sai Abhyankkar · Singari",
+    "caption": "progress in frames",
+    "thumb": "art/reels/DWOoDKpiGzn.jpg"
   },
   {
     "code": "DWEdQrcEUS9",
     "type": "reel",
     "date": "2026-03-19",
     "playable": false,
-    "audio": "Nasheedio Beats · Mridula"
+    "audio": "Nasheedio Beats · Mridula",
+    "caption": "why rush art?",
+    "thumb": "art/reels/DWEdQrcEUS9.jpg"
   },
   {
     "code": "DO8SSSYEax4",
     "type": "reel",
     "date": "2025-09-23",
     "playable": false,
-    "audio": "JVKE · this is what winter feels like"
+    "audio": "JVKE · this is what winter feels like",
+    "caption": "into the trend",
+    "thumb": "art/reels/DO8SSSYEax4.jpg"
   },
   {
     "code": "DLSRjfOzicw",
     "type": "reel",
     "date": "2025-06-24",
     "playable": false,
-    "audio": "DeVotchKa · The Winner Is..."
+    "audio": "DeVotchKa · The Winner Is...",
+    "caption": "vikram the elephant, coorg",
+    "thumb": "art/reels/DLSRjfOzicw.jpg"
   },
   {
     "code": "DGIzS_KImPG",
     "type": "reel",
     "date": "2025-02-16",
     "playable": false,
-    "audio": "Arijit Singh · Har Har Gange"
+    "audio": "Arijit Singh · Har Har Gange",
+    "caption": "a moment of prayer, kumbh 2025",
+    "thumb": "art/reels/DGIzS_KImPG.jpg"
   }
 ]

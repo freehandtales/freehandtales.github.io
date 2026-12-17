@@ -159,19 +159,6 @@ p {
   line-height: 1.2;
 }
 
-/* ------------------------------------------------------------------ notice bar */
-.notice {
-  background: var(--ink);
-  color: var(--paper);
-  font-size: var(--step--1);
-  text-align: center;
-  padding: 0.45rem var(--gutter);
-}
-.notice strong {
-  color: var(--sunflower);
-  font-weight: 700;
-}
-
 /* ------------------------------------------------------------------ header */
 .site-header {
   display: flex;
@@ -1584,5 +1571,25 @@ p {
   font-weight: 600;
 }
 .reel-tag {
+  color: var(--ink);
+}
+
+/* reel cards with a cover photo: darken the bottom so the text on it stays readable */
+.reel:nth-child(n) .reel-btn--thumb {
+  color: var(--paper);
+}
+.reel-btn--thumb::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(20 14 10 / 0.82));
+}
+.reel-btn--thumb > :is(.reel-tag, .reel-play, .reel-music, .reel-date) {
+  z-index: 1;
+}
+.reel-btn--thumb .reel-tag {
+  color: var(--ink);
+}
+.reel-btn--thumb:not(.reel-btn--ext) .reel-play {
   color: var(--ink);
 }
