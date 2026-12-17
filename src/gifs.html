@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chithram logo and hanger GIFs</title>
+<link rel="stylesheet" href="lib/stage.css">
+<style>#stage{height:1080px}#stage svg,#grain{height:1080px}</style>
+</head>
+<body>
+<!-- Preview: gifs.html?art=logo  or  gifs.html?art=hanger   (make-gifs.sh exports both) -->
+<div id="stage"><svg id="bg"></svg><svg id="art" viewBox="0 0 1080 1080"></svg><div id="grain"></div></div>
+<script src="lib/logo.js"></script>
+<script src="lib/emblem-parts.js"></script>
+<script src="lib/kit.js"></script>
+<script>
+const ART = Q.get('art') ?? 'logo', CLEAR = Q.has('clear'), FPS = ART==='logo' ? 20 : 10;
+const INK = Q.get('ink') ? '#'+Q.get('ink') : C.blush;
+$('bg').remove();
+if(CLEAR){ $('grain').remove(); document.documentElement.style.background=document.body.style.background=$('stage').style.background='transparent'; }
+
+// lift the hanger out of the traced wordmark: its outline plus everything inside it
+const W=CHITHRAM.wordmark, parts=W.d.match(/M[^Z]*Z/g).map(d=>({d,p:d.slice(1,-1).split('L').map(q=>q.split(' ').map(Number))}));
+const outline=parts.find(({p})=>{const x=p.map(q=>q[0]);return Math.min(...x)>215&&Math.max(...x)<295&&Math.max(...x)-Math.min(...x)>60});
+const inside=([x,y],p)=>p.reduce((r,a,i)=>{const b=p[(i||p.length)-1];return (a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]?!r:r},false);
+const isH=o=>o===outline||inside(o.p[0],outline.p), join=l=>l.map(o=>o.d).join('');
+const hangerD=join(parts.filter(isH)), lettersD=join(parts.filter(o=>!isH(o)));
+const hook=outline.p.reduce((a,b)=>b[1]<a[1]?b:a), PX=hook[0], PY=hook[1]+4;       // swing from the top of the hook
+
+const SWING = { // hanger angle in degrees, one value per tenth of a second
+  logo:   [...Array(8).fill(0),-4,-7,-7,-2,4,6,5,1,-3,-4.5,-3,0,2,3,1.5,0,-1,-1,0,...Array(13).fill(0)],
+  hanger: [...Array(20)].map((_,i)=>13*Math.sin(i/20*2*Math.PI)),
+}[ART];
+const N = ART==='logo' ? SWING.length*2 : SWING.length;                         // drawings in the loop
+const angle = f => ART==='logo' ? (SWING[(f>>1)%SWING.length]+SWING[((f+1)>>1)%SWING.length])/2 : SWING[f%N];
+
+/* ───────────── BREEZE: every element of the emblem moves by itself ─────────────
+   Petals hinge at the flower's eye, leaves at their stem, the stems flex from the root,
+   the needle hangs and swings. Only the frame and the flower centres are fixed. */
+const BREEZE = 0.6;                                  // 0 = still, 1 = gentle, 1.5 = windier
+//            swing°  delay  flutter°   (delay: 0–1 of a sway, so the breeze reaches each part in turn)
+const MOVE = {
+  f1c:[4,.00,.6], f1b:[5,.14,.8], f1a:[3.5,.28,.6],                                          // top-left flower
+  f2l:[5.5,.36,.8], f2ul:[6.5,.48,1], f2up:[4.5,.60,.8], f2r:[2,.70,.3], f2lr:[2,.80,.3], f2ll:[3,.26,.5], // bottom-right flower
+  vine:[5,.10], v1:[10,.12,3], v2:[11,.30,3], v3:[9,.42,3], v4:[12,.55,3.5], v5:[10,.72,2],  // long vine and its leaves
+  sprig:[4.5,.40], s2:[11,.38,3], s1:[9,.50,3], s3:[12,.64,3],                               // small sprig
+  needle:[9,.20],
+};
+const ON = {v1:'vine',v2:'vine',v3:'vine',v4:'vine',v5:'vine',needle:'vine',s1:'sprig',s2:'sprig',s3:'sprig'};
+const SWAYS = 2, E = CHITHRAM.emblem, PART = Object.fromEntries(EMBLEM_PARTS.map(p=>[p.name,p])), TAU = 2*Math.PI, rad = Math.PI/180;
+const wave = (u,d) => Math.sin(TAU*(SWAYS*u-d)), flut = (u,d) => Math.sin(TAU*(SWAYS*3*u-d*2.7));
+const turn = (n,u) => { const [a,d,q=0]=MOVE[n]; return BREEZE*(a*wave(u,d)+q*flut(u,d)); };
+
+// stems are bendable: each outline point follows the nearest point of the centre line
+for(const n of ['vine','sprig']){ const P=PART[n], c=[]; P.line.forEach((a,i)=>{ const b=P.line[i+1]; if(!b) return c.push(a); const m=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])); for(let j=0;j<m;j++) c.push([a[0]+(b[0]-a[0])*j/m,a[1]+(b[1]-a[1])*j/m]); });
+  P.c=c; P.near=q=>{ let k=0,m=1e9; c.forEach((v,i)=>{const d=(v[0]-q[0])**2+(v[1]-q[1])**2; if(d<m){m=d;k=i;}}); return k; };
+  P.loops=P.d.match(/M[^Z]*Z/g).map(d=>{ const p=d.slice(1,-1).split('L').map(q=>q.split(' ').map(Number)), o=[]; p.forEach((a,i)=>{ const b=p[(i+1)%p.length], m=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1]))); for(let j=0;j<m;j++){const q=[a[0]+(b[0]-a[0])*j/m,a[1]+(b[1]-a[1])*j/m]; o.push([...q,P.near(q)]);} }); return o; }); }
+function bend(n,u){ const {c}=PART[n], [a,d]=MOVE[n], N=c.length-1, out=[[c[0][0],c[0][1],0]];
+  for(let i=1;i<=N;i++){ const s=i/N, t=BREEZE*a*s*wave(u,d+s*.45), dx=c[i][0]-c[i-1][0], dy=c[i][1]-c[i-1][1], C=Math.cos(t*rad), S=Math.sin(t*rad), q=out[i-1];
+    out.push([q[0]+dx*C-dy*S, q[1]+dx*S+dy*C, t]); } return out; }
+const follow = (P,b,x,y,i) => { const [px,py,t]=b[i], C=Math.cos(t*rad), S=Math.sin(t*rad), dx=x-P.c[i][0], dy=y-P.c[i][1]; return [px+dx*C-dy*S, py+dx*S+dy*C]; };
+
+const emblemSVG = () => `<mask id="carve" maskUnits="userSpaceOnUse" x="0" y="0" width="${E.w}" height="${E.h}"><rect width="${E.w}" height="${E.h}" fill="#fff"/>${EMBLEM_PARTS.filter(p=>p.cut).map(p=>`<path data-p="${p.name}" d="${p.cut}" fill="#000"/>`).join('')}</mask>
+  <clipPath id="within"><rect x="4.2" y="4.2" width="133.2" height="134"/></clipPath>
+  <g mask="url(#carve)" fill="${INK}" fill-rule="evenodd"><path d="${PART.frame.d}"/><g clip-path="url(#within)">${EMBLEM_PARTS.filter(p=>p.name!=='frame').map(p=>`<path data-p="${p.name}" ${p.kind==='stem'?'data-stem="1"':''} d="${p.d}"/>`).join('')}</g></g>`;
+function breeze(u){ const B={vine:bend('vine',u),sprig:bend('sprig',u)};
+  document.querySelectorAll('[data-p]').forEach(el=>{ const P=PART[el.dataset.p], n=P.name; if(P.kind==='fixed') return;
+    if(P.kind==='stem'){ el.setAttribute('d',P.loops.map(l=>'M'+l.map(([x,y,i])=>follow(P,B[n],x,y,i).map(v=>v.toFixed(2)).join(' ')).join('L')+'Z').join('')); return; }
+    const [x,y]=P.pivot, a=turn(n,u);
+    if(P.kind==='petal'){ const z=1+BREEZE*.03*wave(u,MOVE[n][1]+.25); el.setAttribute('transform',`translate(${x} ${y}) rotate(${a+P.dir}) scale(${z} 1) rotate(${-P.dir}) translate(${-x} ${-y})`); return; }
+    const S=PART[ON[n]], i=S.near([x,y]), [nx,ny]=follow(S,B[ON[n]],x,y,i), t=P.kind==='needle'?a:a+B[ON[n]][i][2];  // the needle always hangs down
+    el.setAttribute('transform',`translate(${nx} ${ny}) rotate(${t}) translate(${-x} ${-y})`); }); }
+
+const k=900/W.w, K=9.6;
+$('art').innerHTML = ART==='logo' ? `
+  <mask id="gap" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W.w+40}" height="${W.h+40}"><rect x="-20" y="-20" width="${W.w+40}" height="${W.h+40}" fill="#fff"/><path id="cut" d="${outline.d}" fill="#000" stroke="#000" stroke-width="3.4" stroke-linejoin="round"/></mask>
+  <g transform="translate(540 385)"><g transform="scale(${440/E.w}) translate(${-E.w/2} ${-E.h/2})">${emblemSVG()}</g></g>
+  <g transform="translate(90 705) scale(${k})"><g id="word"><path d="${lettersD}" fill="${INK}" fill-rule="evenodd"/></g><path id="h" d="${hangerD}" fill="${INK}" fill-rule="evenodd"/></g>`
+ : `<g transform="translate(540 200) scale(${K}) translate(${-PX} ${-PY})"><path id="h" d="${hangerD}" fill="${INK}" fill-rule="evenodd"/></g>`;
+function draw(f){ const a=angle(f%N), t=`rotate(${a} ${PX} ${PY})`; $('h').setAttribute('transform',t);
+  if(ART==='logo'){ breeze(f%N/N); $('cut').setAttribute('transform',t); a?$('word').setAttribute('mask','url(#gap)'):$('word').removeAttribute('mask'); } } // keeps a clean gap while it passes the R and M
+if(Q.has('frame')) draw(+Q.get('frame')); else { let i=0; draw(0); setInterval(()=>draw(++i),1000/FPS); }
+</script>
+</body>
+</html>

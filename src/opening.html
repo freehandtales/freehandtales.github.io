@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watch us stitch Chithram from scratch: opening scene</title>
+<link rel="stylesheet" href="lib/stage.css">
+<style>#clip{position:absolute;object-fit:cover}</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="bg" viewBox="0 0 1080 1920"></svg>
+  <svg id="art" viewBox="0 0 1080 1920"></svg>
+  <div id="grain"></div>
+</div>
+
+<script src="lib/logo.js"></script>
+<script src="lib/kit.js"></script>
+<script>
+/* ───────────── SETTINGS ───────────── */
+const TOP    = Q.get('top')    ?? 'Watch us stitch';   // line above the logo (A–Z, 0–9)
+const BOTTOM = Q.get('bottom') ?? 'from scratch';      // line below the logo
+const CUES   = [4, 10, 15];                            // when each line appears, in tenths of a second
+const FPS = 10, FRAMES = +(Q.get('frames') ?? 50);
+const MODE = Q.get('mode');                            // used by make-reel.sh: "frame" = empty window, "matte" = window shape only
+
+/* ───────────── FRAME: a cloth panel on the logo's hanger. It does not move. ───────────── */
+const CX = 540, LY = 236, BAR = 172, TOPY = LY+BAR+22, PW = 352, PH = 762;   // panel
+const AW = 306, AH = 668, WY = TOPY+34;                                      // video window: 612 × 668
+const hanger = `<g fill="none" stroke="${C.blush}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 74V50C46 41 46 -14 0 -14C-31 -14 -44 9 -35 30" stroke-width="23"/>
+  <path d="M0 74L318 ${BAR}H-318Z" stroke-width="28"/><path d="M-152 128H152" stroke-width="19"/></g>`;
+const hem = (i=0) => { const w=PW-i, n=7, s=2*w/n; let d=`M${-w} ${i}H${w}V${PH-52-i*.5}`;
+  for(let k=0;k<n;k++){ const x=w-k*s; d+=`C${x} ${PH+4-i*.7} ${x-s} ${PH+4-i*.7} ${x-s} ${PH-52-i*.5}`; } return d+'Z'; };
+const arch = (c=0) => { const w=AW+c, t=-c; return `M${-w} ${AH+c}V${104+t}C${-w} ${62+t} ${-w*.74} ${58+t} ${-w*.66} ${34+t}C${-w*.42} ${32+t} ${-w*.2} ${20+t} 0 ${t*1.3}C${w*.2} ${20+t} ${w*.42} ${32+t} ${w*.66} ${34+t}C${w*.74} ${58+t} ${w} ${62+t} ${w} ${104+t}V${AH+c}Z`; };
+const loops = [-246,-82,82,246].map(x=>`<path d="M${x-19} ${BAR-20}h38v50h-38Z" fill="${C.paper}" stroke="${C.wine}" stroke-width="3"/><circle cx="${x}" cy="${BAR+15}" r="6" fill="${C.red}"/>`).join('');
+const corner = (x,y,a) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M0 62V0H62" fill="none" stroke="${C.red}" stroke-width="11"/>`;
+const placeholder = MODE==='frame' ? '' : `<rect x="-330" y="-20" width="660" height="720" fill="${C.blush}"/>
+  ${corner(-236,168,0)}${corner(236,168,90)}${corner(236,596,180)}${corner(-236,596,270)}
+  <g transform="translate(0 338)">${flower(150,C.red,C.blush,9)}<circle r="66" fill="${C.card}"/><path d="M-21 -35L40 0L-21 35Z" fill="${C.red}" stroke="${C.red}" stroke-width="9" stroke-linejoin="round"/></g>
+  ${word('your video',{h:44,color:C.red,cx:0,y:528,gap:12,w:21})}`;
+
+/* ───────────── WORDS: three lines set to one width, like a printed label ───────────── */
+const TW = 664;
+const fitted = (str,y,max) => { const L=[...str.toUpperCase()].filter(c=>G[c]), tot=L.reduce((s,c)=>s+G[c][0],0)+11*(L.length-1), h=Math.min(max,TW/tot*100);
+  return [h, word(str,{h,color:C.blush,cx:0,y:-h/2,gap:11,wob:.7})]; };
+const [h1,w1]=fitted(TOP,0,74), [h3,w3]=fitted(BOTTOM,0,82), h2=TW*CHITHRAM.wordmark.h/CHITHRAM.wordmark.w, GAP=19;
+const y0=TOPY+PH+30, ys=[y0+h1/2, y0+h1+GAP-6+h2/2, y0+h1+h2+GAP*2-12+h3/2];
+
+/* ───────────── SCENE ───────────── */
+const rim = 'url(#r0)', LINE=`M-40 ${LY-24}C260 ${LY+7} 820 ${LY+7} 1120 ${LY-24}`;
+if(MODE==='matte'){
+  $('bg').innerHTML=''; $('grain').remove(); $('stage').style.background='#000';
+  $('art').innerHTML=`<defs>${rough}</defs><g transform="translate(${CX} ${WY})"><g filter="${rim}"><path d="${arch(1)}" fill="#fff"/></g></g>`;
+} else $('art').innerHTML = `<defs>${rough}
+  <pattern id="weave" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 11H40M13 0V40" stroke="${C.red}" stroke-opacity=".2" stroke-width="2.4"/></pattern>
+  <clipPath id="win"><path d="${arch()}"/></clipPath></defs>
+  <path d="${LINE}" ${stitch(9,C.blush)}/>
+  <g style="filter:${shadow(0,14,12,.42)}">
+    <g transform="translate(${CX} ${LY+4})"><g filter="${rim}">${hanger}</g></g>
+    <g transform="translate(${CX} ${TOPY})"><g filter="${rim}"><path d="${hem()}" fill="${C.paper}" stroke="${C.wine}" stroke-width="3"/><path d="${hem()}" fill="url(#weave)"/><path d="${hem(16)}" ${stitch(7)}/></g></g>
+    <g transform="translate(${CX} ${WY})"><g filter="${rim}"><path d="${arch(11)}" fill="${C.red}"/><g clip-path="url(#win)">${placeholder}</g>
+      <g transform="translate(-292 10)">${flower(31,C.red,C.paper)}</g><g transform="translate(292 10)">${flower(31,C.red,C.paper)}</g></g></g>
+    <g transform="translate(${CX} ${LY+4})"><g filter="${rim}">${loops}</g></g>
+  </g>
+  ${[w1,logo('wordmark',TW,C.blush),w3].map((w,i)=>`<g id="w${i}"><g filter="${rim}">${w}</g></g>`).join('')}`;
+
+// preview only: plays ../media/clip.mp4 in the window if it exists (make-reel.sh places it in the final video)
+if(!MODE && !Q.has('frame')){
+  const v=document.createElement('video'); v.id='clip'; v.muted=v.loop=v.autoplay=v.playsInline=true;
+  v.style.cssText=`left:${CX-AW}px;top:${WY}px;width:${2*AW}px;height:${AH}px`;
+  v.onloadeddata=()=>{ // shift the window path so its left edge is x = 0
+    const m=document.createElementNS('http://www.w3.org/2000/svg','svg'); m.setAttribute('width',0); m.setAttribute('height',0);
+    m.innerHTML=`<clipPath id="vw"><path transform="translate(${AW} 0)" d="${arch()}"/></clipPath>`; document.body.append(m); v.style.clipPath='url(#vw)'; $('stage').append(v); };
+  v.src='../media/clip.mp4';
+}
+
+/* The only movement: each line is pressed on like a print, then stays put. */
+function draw(f){
+  if(MODE==='matte') return;
+  CUES.forEach((c,i)=>{ const g=$('w'+i); g.style.display=f>=c?'':'none'; g.setAttribute('transform',T(CX,ys[i],0,f===c?1.05:1)); });
+}
+play(draw, FRAMES, FPS);
+</script>
+</body>
+</html>

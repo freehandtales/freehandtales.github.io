@@ -1,0 +1,4 @@
+html,body{margin:0;height:100%;background:#2a0302;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#C70301}
+#stage svg,#grain{position:absolute;inset:0;width:1080px;height:1920px}
+#grain{pointer-events:none;mix-blend-mode:multiply;opacity:.5}

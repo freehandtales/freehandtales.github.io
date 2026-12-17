@@ -1,0 +1,11 @@
+# Your own footage and recordings: dropped into media/, never published from here
+media/*
+!media/.gitkeep
+
+# The screen recording that inspired the envelope: someone else's post, kept on this computer only
+reference/
+
+node_modules/
+__pycache__/
+.DS_Store
+test.txt

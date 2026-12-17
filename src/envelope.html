@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katha before Craft: envelope intro</title>
+<link rel="stylesheet" href="lib/stage.css">
+</head>
+<body>
+<div id="stage">
+  <svg id="bg" viewBox="0 0 1080 1920"></svg>
+  <svg id="art" viewBox="0 0 1080 1920"></svg>
+  <div id="grain"></div>
+</div>
+
+<script src="lib/logo.js"></script>
+<script src="lib/kit.js"></script>
+<script>
+/* ───────────── SETTINGS ─────────────
+   Any of these can also be set in the URL, e.g. index.html?label=Episode%202      */
+const LABEL = Q.get('label') ?? 'Founder Series';    // line above the envelope (A–Z, 0–9)
+const FPS = 10, DURATION = 5, FRAMES = FPS*DURATION; // stop-motion: 10 drawings a second
+
+/* ───────────── ENVELOPE (origin = centre, 680 × 600) ───────────── */
+const W=340, H=300;
+// scalloped flap, hinge at y=0, hanging down to y≈372. `i` insets it for lining + stitches
+function flapPath(i=0){
+  const f=(x,y)=>`${x} ${y}`, k=i;
+  const right=[[W-k,0],[W-k*1.0,64,   W-12-k,128-k*.4, 262-k*.55,140-k*.8],[258-k*.7,200-k*.9, 206-k*.7,236-k, 136-k*.6,234-k],[134-k*.8,262-k, 118-k*.9,276-k, 92-k*.7,280-k],[90-k*.8,338-k, 52-k*.5,372-k, 0,372-k]];
+  let d=`M${f(-W+k,0)}L${f(W-k,0)}`;
+  for(let n=1;n<right.length;n++){const p=right[n];d+=`C${p[0]} ${p[1]} ${p[2]} ${p[3]} ${p[4]} ${p[5]}`;}
+  for(let n=right.length-1;n>0;n--){const p=right[n],q=right[n-1],e=q.slice(-2);d+=`C${-p[2]} ${p[3]} ${-p[0]} ${p[1]} ${-e[0]} ${e[1]}`;}
+  return d+'Z';
+}
+const weave = d => `<path d="${d}" fill="url(#weave)"/>`;
+const POCKET=`M${-W} ${-H}C-250 -214 -120 -64 -22 14Q0 30 22 14C120 -64 250 -214 ${W} ${-H}L${W} ${H}H${-W}Z`;
+const envBack = `<path d="M${-W} ${-H}H${W}V${H}H${-W}Z" fill="${C.deep}"/>`;
+const envFront = `
+  <path d="${POCKET}" fill="${C.paper}"/>${weave(POCKET)}
+  <path d="M${-W} ${-H}C-250 -214 -120 -64 -22 14M${W} ${-H}C250 -214 120 -64 22 14" fill="none" stroke="${C.wine}" stroke-width="3.5"/>
+  <path d="M${-W} ${H}C-230 190 -110 34 -44 -14Q0 -44 44 -14C110 34 230 190 ${W} ${H}Z" fill="${C.card}"/>
+  <path d="M${-W} ${H}C-230 190 -110 34 -44 -14Q0 -44 44 -14C110 34 230 190 ${W} ${H}Z" fill="url(#weave)" stroke="${C.wine}" stroke-width="3.5"/>
+  <path d="M${-W} ${-H}h20V${H-20}H${W-20}V${-H}h20V${H}H${-W}Z" fill="${C.blush}"/>
+  <path d="M${-W} ${-H}h20V${H-20}H${W-20}V${-H}h20V${H}H${-W}Z" fill="url(#air)"/>`;
+const flapOut = `<path d="${flapPath()}" fill="${C.paper}" stroke="${C.wine}" stroke-width="3"/>${weave(flapPath())}
+  <path d="${flapPath(22)}" ${stitch(8)}/><g transform="translate(0 104)">${logo('wordmark',372,C.red)}</g>`;
+const flapIn = (()=>{ let s='';
+  for(let y=0;y<5;y++) for(let x=-3;x<4;x++) s+=`<g transform="translate(${x*104+(y%2)*52} ${34+y*80}) rotate(${R(0,50)})">${flower(37,C.blush,C.red)}</g>`;
+  return `<path d="${flapPath()}" fill="${C.paper}" stroke="${C.wine}" stroke-width="3"/>
+  <clipPath id="lin"><path d="${flapPath(36)}"/></clipPath><path d="${flapPath(36)}" fill="${C.red}"/><g clip-path="url(#lin)">${s}</g>
+  <path d="${flapPath(18)}" ${stitch(7)}/>`;})();
+const seal = `<circle r="66" fill="${C.red}"/><circle r="55" fill="none" stroke="${C.blush}" stroke-width="3.5" stroke-dasharray="9 8"/>${flower(49,C.blush,C.red)}`;
+
+/* ───────────── CARD (900 × 700) ───────────── */
+// "before", one continuous thread
+const BEFORE = `M-6 74C14 62 34 26 30 8C27 -6 15 -2 14 20L14 62C14 84 40 86 43 66C45 50 34 42 27 52C34 62 48 60 58 58
+ C76 54 82 36 69 34C55 33 50 54 58 69C66 84 86 80 97 64C112 46 124 16 116 4C109 -6 101 8 101 30L101 106C101 124 114 118 113 102C112 90 108 80 103 76C116 78 126 72 133 62
+ C137 42 152 32 163 40C178 52 170 82 151 81C133 79 131 54 147 43C158 48 172 50 184 45
+ C192 42 194 34 198 37C198 46 206 47 216 45C211 58 207 74 214 79C222 84 232 74 240 60
+ C258 56 266 37 253 34C239 33 234 54 242 69C250 84 272 80 286 60`;
+const cardBody = `
+  <path d="M-450 -350H450V350H-450Z" fill="${C.card}" stroke="${C.red}" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M-424 -324H424V324H-424Z" fill="none" stroke="${C.blush}" stroke-width="6"/>
+  <g transform="translate(336 -238) rotate(4)"><path d="M-62 -62H62V62H-62Z" fill="${C.red}"/><path d="M-66 -66H66V66H-66Z" fill="none" stroke="${C.card}" stroke-width="10" stroke-dasharray="0 15.5" stroke-linecap="round"/>${logo('emblem',98,C.card)}</g>
+  ${word('Katha',{h:150,color:C.red,cx:-74,y:-274,specks:C.card})}
+  ${word('Cr^ft',{h:182,color:C.red,cx:0,y:112,specks:C.card})}`;
+
+/* ───────────── SCENE ───────────── */
+const TRAIL='M-60 1790C60 1560 150 1500 210 1620C270 1500 330 1330 400 1440C450 1350 500 1230 540 1200';
+$('art').innerHTML = `<defs>${rough}
+  <pattern id="weave" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 11H40M13 0V40" stroke="${C.red}" stroke-opacity=".2" stroke-width="2.4"/></pattern>
+  <pattern id="air" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="13" height="26" fill="${C.red}"/></pattern>
+  <mask id="trailM" maskUnits="userSpaceOnUse" x="-100" y="0" width="1300" height="1920"><path id="trailMask" d="${TRAIL}" fill="none" stroke="#fff" stroke-width="40" pathLength="100"/></mask>
+  <mask id="befM" maskUnits="userSpaceOnUse" x="-30" y="-40" width="350" height="190"><path id="befMask" d="${BEFORE}" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round"/></mask></defs>
+  <g mask="url(#trailM)"><path d="${TRAIL}" ${stitch(9,C.blush)}/></g>
+  <g id="label">${word(LABEL,{h:66,color:C.blush,gap:13,w:21})}</g>
+  <g id="bloomA"><g class="b"><path d="M0 0C90 -110 210 -135 300 -88S430 -62 500 -84" fill="none" stroke="${C.blush}" stroke-width="10" stroke-linecap="round"/>${leaf(206,-112,42,62,C.blush,C.red)}${leaf(340,-74,38,60,C.blush,C.red)}${leaf(498,-84,72,80,C.blush,C.red)}<path d="M0 0C-90 130 -70 210 -96 330" fill="none" stroke="${C.blush}" stroke-width="10" stroke-linecap="round"/>${leaf(-96,328,190,80,C.blush,C.red)}${flower(196,C.blush,C.red)}</g></g>
+  <g id="bloomB"><g class="b"><path d="M0 0C-90 110 -210 135 -300 88S-430 62 -500 84" fill="none" stroke="${C.blush}" stroke-width="10" stroke-linecap="round"/>${leaf(-206,112,222,62,C.blush,C.red)}${leaf(-340,74,218,60,C.blush,C.red)}${leaf(-498,84,252,80,C.blush,C.red)}${flower(206,C.blush,C.red)}</g></g>
+  <g id="sign">${logo('wordmark',430,C.blush)}</g>
+  <g id="env"><g id="eBack" class="b">${envBack}</g><g id="flapI" class="b">${flapIn}</g></g>
+  <g id="card"><g class="b">${cardBody}</g>
+    <g id="before" transform="translate(-300 -96) scale(1.95 1.46)">
+      <g mask="url(#befM)"><path d="${BEFORE}" fill="none" stroke="${C.wine}" stroke-width="8" stroke-linejoin="round"/><path d="${BEFORE}" fill="none" stroke="#B8352D" stroke-width="3.2" stroke-dasharray="7 4.5"/></g>
+    </g>
+    <g id="needle"><path d="M0 -7C3 -9 11 -9 16 -6L150 0L16 6C11 9 3 9 0 7C-4 4 -4 -4 0 -7Z" fill="#8d8079"/><path d="M4 -4L120 -1" stroke="#fff" stroke-width="2.4" opacity=".75"/><ellipse cx="9" rx="5.5" ry="2.6" fill="${C.card}"/></g>
+  </g>
+  <g id="env2"><g id="eFront" class="b">${envFront}</g><g id="flapO" class="b">${flapOut}</g></g>
+  <g id="seal"><g class="b">${seal}</g></g>`;
+
+/* ───────────── POSE SHEET ─────────────
+   Each row: [from frame, …pose]. Poses HOLD until the next row; nothing is eased.  */
+const ENV = [ // x, y, rot, scaleX, scaleY
+  [0,   70,1640,-15,.62,.62],[2,  225,1500,  7,.68,.68],[4,  330,1330,-12,.76,.76],
+  [6,  430,1290,  3,.82,.82],[8,  530,1110, 11,.92,.92],[10, 540,1180,  0,1.10,1.00],
+  [11, 540,1150,  0,1.06,1.08],[12, 540,1160,0,1.08,1.08],[24,540,1370,-3,1.08,1.08],[25,540,1840,5,1.08,1.08],[26,540,2900,0,1,1]];
+const FLAP = [[0,1],[14,.62],[15,.14],[16,-.5],[17,-1.04],[18,-.97]];       // 1 closed → −1 open
+const SEAL = [ // dx, dy from its home on the flap, rot, scale
+  [0,0,0,0,1],[12,0,0,-24,1.18],[13,70,-60,40,1.25],[14,230,-190,110,1.1],[15,420,-120,190,.95],[16,620,160,260,.9],[17,2000,0,0,0]];
+const CARD = [ // x, y, rot, scale, in front of the envelope?
+  [0,540,1130,0,.74,0],[17,540,1080,-2,.74,0],[18,540,985,-7,.74,0],[20,540,870,-9,.75,0],
+  [22,552,800,-12,.80,1],[24,540,870,4,.88,1],[26,540,905,-2,1.05,1],[27,540,900,0,1.02,1],[28,540,900,0,1.0,1]];
+const BLOOM = [[0,0,-70],[27,.35,-45],[28,.75,-18],[29,1.1,5],[30,1,0]];   // flowers open behind the card
+const LAB   = [[0,0,0],[14,1.18,-3],[15,.96,1],[16,1,-1]];
+const SIGN  = [[0,0],[38,1.14],[39,.97],[40,1]];
+const STITCH0=29, STITCH1=38;                                             // needle sews "before"
+
+const bef=$('befMask'), befLen=bef.getTotalLength(); bef.setAttribute('stroke-dasharray',`${befLen} ${befLen+50}`);
+const set=(id,t)=>$(id).setAttribute('transform',t), show=(id,v)=>$(id).style.display=v?'':'none';
+let last=-1;
+function draw(f){
+  f=Math.max(0,Math.min(FRAMES-1,f|0)); if(f===last) return; last=f;
+  const beat=f>>1, jr=[0,.45,-.35,.2][beat%4], jy=[0,2,-1,1][beat%4];      // hand-held "boil"
+  document.querySelectorAll('.b').forEach(g=>g.style.filter=`url(#r${beat%3})`);
+
+  const e=at(ENV,f), eT=T(e[1],e[2]+jy,e[3]+jr,e[4],e[5]); set('env',eT); set('env2',eT);
+  $('env').style.filter=shadow(0,16,12,.45);
+  const k=at(FLAP,f)[1];
+  show('flapO',k>0); show('flapI',k<0);
+  set('flapO',T(0,-H,0,1,k)); set('flapI',T(0,-H,0,1,k));
+  $('flapO').style.filter=`url(#r${beat%3}) ${shadow(0,9,6,.3)}`;
+
+  const s=at(SEAL,f), a=e[3]*Math.PI/180, hy=(-H+338)*e[5];
+  set('seal',T(e[1]-Math.sin(a)*hy+s[1], e[2]+Math.cos(a)*hy+s[2]+jy, e[3]+s[3]+jr, s[4]*e[4]));
+  $('seal').style.filter=shadow(0,6,5,.4); show('seal',s[4]>0);
+
+  const c=at(CARD,f); set('card',T(c[1],c[2]-jy,c[3]+jr*.7,c[4])); show('card',f>=15);
+  $('card').style.filter=c[5]?shadow(0,18,14,.42):shadow(0,4,5,.35);
+  const art=$('art'); // the card starts inside the pocket, then comes out in front of it
+  if(c[5]) art.insertBefore($('card'),$('seal')); else art.insertBefore($('card'),$('env2'));
+
+  const p=Math.max(0,Math.min(1,(f-STITCH0+1)/(STITCH1-STITCH0)));
+  show('before',f>=STITCH0); bef.setAttribute('stroke-dashoffset',befLen*(1-p));
+  const q=bef.getPointAtLength(befLen*p), out=Math.max(0,f-STITCH1+1);
+  set('needle',T(-300+q.x*1.95+out*150,-96+q.y*1.46-out*130,(f%2?-34:-50)+(out?4:0),1.15)); show('needle',f>=STITCH0&&out<6);
+
+  const b=at(BLOOM,f);
+  for(const [id,x,y,d] of [['bloomA',150,590,1],['bloomB',930,1215,-1]]){ show(id,b[1]>0); set(id,T(x,y,b[2]*d+jr*3*d,b[1])); $(id).style.filter=shadow(0,7,6,.35); }
+  const l=at(LAB,f); show('label',l[1]>0); set('label',T(540,306+(l[1]?33*(1-l[1]):0),l[2]*.6+jr*.5,l[1]));
+  const g=at(SIGN,f)[1]; show('sign',g>0); set('sign',T(540,1480,jr,g));
+
+  const tr=$('trailMask'), hd=[0,22,40,56,80,100,100][Math.min(6,f>>1)], tl=f<14?0:Math.min(100,(f-13)*17); // thread trails, then is pulled out
+  tr.setAttribute('stroke-dasharray',`0 ${tl} ${Math.max(0,hd-tl)} 300`);
+}
+
+play(draw, FRAMES, FPS);
+</script>
+</body>
+</html>
