@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "sunny-side",
+    "title": "sunny side up",
+    "year": 2025,
+    "medium": "gouache on paper",
+    "category": "painting",
+    "alt": "A big tomato-red sun with wobbly rays rising over rolling green hills, with a winding path, little flowers and a tiny blue bird flying past.",
+    "src": "art/sunny-side.jpg",
+    "width": 1280,
+    "height": 1600
+  },
+  {
+    "slug": "pot-plant",
+    "title": "a plant called gerald",
+    "year": 2026,
+    "medium": "procreate",
+    "category": "digital",
+    "alt": "A leafy green plant in a blue-and-cream striped pot, sitting on a yellow table against a bubblegum-pink wall with a pale pink arch.",
+    "src": "art/pot-plant.jpg",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "slug": "night-swim",
+    "title": "the fish stay up late",
+    "year": 2025,
+    "medium": "ink & watercolour",
+    "category": "illustration",
+    "alt": "Pink and yellow fish swimming through wavy dark-blue water under a cream full moon and a starry cobalt sky.",
+    "src": "art/night-swim.jpg",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "slug": "blob-party",
+    "title": "blob party, everyone invited",
+    "year": 2026,
+    "medium": "cut paper collage",
+    "category": "crafts",
+    "alt": "Cut-paper shapes on cream paper: a big blue blob with holes, a red seaweed frond, a pink blob, a green flower, a blue crescent on a yellow square, black dots and a loopy black squiggle.",
+    "src": "art/blob-party.jpg",
+    "width": 1600,
+    "height": 1600
+  },
+  {
+    "slug": "little-house",
+    "title": "someone small lives here",
+    "year": 2026,
+    "medium": "gouache on paper",
+    "category": "painting",
+    "alt": "A little yellow house with a red roof, blue windows and a pink door, smoke curling from the chimney, with tulips, sunflowers and daisies on green grass.",
+    "src": "art/little-house.jpg",
+    "width": 1067,
+    "height": 1600
+  },
+  {
+    "slug": "market-day",
+    "title": "lemons, two for one",
+    "year": 2025,
+    "medium": "gouache & coloured pencil",
+    "category": "illustration",
+    "alt": "A row of striped market umbrellas strung with bunting above wooden crates piled with oranges, lemons, apples, limes, peaches and plums.",
+    "src": "art/market-day.jpg",
+    "width": 1600,
+    "height": 1067
+  },
+  {
+    "slug": "cat-nap",
+    "title": "mochi is busy",
+    "year": 2026,
+    "medium": "procreate",
+    "category": "digital",
+    "alt": "An orange tabby cat curled up asleep on a round braided rug on a blue floor, with little z shapes floating up above it.",
+    "src": "art/cat-nap.jpg",
+    "width": 1600,
+    "height": 1600
+  },
+  {
+    "slug": "sketch-page",
+    "title": "tuesday doodles",
+    "year": 2026,
+    "medium": "ink & watercolour",
+    "category": "sketchbook",
+    "alt": "A spiral-bound sketchbook page of ink doodles (a flower, a teacup, stars, spirals and arrows) with soft pink and yellow watercolour washes.",
+    "src": "art/sketch-page.jpg",
+    "width": 1200,
+    "height": 1600
+  }
+]

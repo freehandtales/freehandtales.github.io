@@ -1,0 +1,8 @@
+[
+  { "slug": "coorg", "title": "coorg", "subtitle": "coffee, mist & hills", "year": 2025, "color": "leaf", "sticker": "2025", "pages": ["sunny-side", "little-house", "pot-plant", "sketch-page"] },
+  { "slug": "munnar", "title": "munnar", "subtitle": "tea gardens in the clouds", "year": 2025, "color": "sunflower", "sticker": "2025", "pages": ["sunny-side", "night-swim", "little-house"] },
+  { "slug": "gokarna", "title": "gokarna", "subtitle": "salt, sand & sunsets", "year": 2025, "color": "cobalt", "sticker": "2025", "pages": ["night-swim", "blob-party", "market-day", "sunny-side"] },
+  { "slug": "kumbh-25", "title": "kumbh ’25", "subtitle": "a river full of stories", "year": 2025, "color": "tomato", "sticker": "2025", "pages": ["market-day", "sketch-page", "night-swim"] },
+  { "slug": "delhi", "title": "delhi", "subtitle": "chai, chaos & monuments", "year": 2026, "color": "bubblegum", "sticker": "2026", "pages": ["market-day", "cat-nap", "blob-party"] },
+  { "slug": "kaapi", "title": "kaapi", "subtitle": "a love letter to filter coffee", "year": 2026, "color": "#1B1B1F", "sticker": "2026", "pages": ["cat-nap", "pot-plant", "sketch-page"] }
+]
