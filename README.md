@@ -3,7 +3,7 @@
 Motion graphics for **Chithram** and its founder series, **Katha before Craft**.
 Everything is drawn in HTML and SVG from the Chithram logo, then exported to video and GIF.
 
-![Chithram logo in a breeze](exports/gifs/chithram-logo.gif)
+![Chithram logo in a breeze](exports/gifs/phone/chithram-logo.gif)
 
 ## Ready to use
 
@@ -12,9 +12,10 @@ Everything is drawn in HTML and SVG from the Chithram logo, then exported to vid
 | [`exports/video/katha-before-craft-reel.mp4`](exports/video/katha-before-craft-reel.mp4) | Full reel, 10 s: opening + envelope intro |
 | [`exports/video/chithram-opening.mp4`](exports/video/chithram-opening.mp4) | Opening only, 5 s: "Watch us stitch Chithram from scratch" with a video window |
 | [`exports/video/katha-before-craft-intro.mp4`](exports/video/katha-before-craft-intro.mp4) | Envelope title intro only, 5 s |
-| [`exports/gifs/`](exports/gifs) | Looping logo and hanger, on red and transparent |
+| [`exports/gifs/phone/`](exports/gifs/phone) | Looping logo and hanger for phones: 540 px, 85–790 KB |
+| [`exports/gifs/`](exports/gifs) | Same GIFs at full 1080 px quality, for editing and big screens |
 
-Videos are 1080 × 1920 at 30 fps. GIFs are 1080 × 1080. The videos have no sound, and the opening
+Videos are 1080 × 1920 at 30 fps. Full GIFs are 1080 × 1080, too heavy for many phones, so use the `phone/` copies to share. The videos have no sound, and the opening
 shows a placeholder until a clip is added.
 
 ## Make your own version
@@ -45,6 +46,7 @@ scripts/render.sh "Episode 2" exports/video/episode-2.mp4
 ```bash
 scripts/make-gifs.sh                # blush artwork
 INK=C70301 scripts/make-gifs.sh     # red artwork, for light backgrounds
+PHONE=720 scripts/make-gifs.sh      # larger phone copies (default 540)
 ```
 
 The breeze is set by `BREEZE` in `src/gifs.html` (now 0.6; 0 is still, 1.5 is windy).
